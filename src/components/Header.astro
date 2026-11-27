@@ -13,12 +13,15 @@ const navLinks = [
     <img src="/brand/dn-monogram-black.png" alt="" width="641" height="699" />
   </a>
   <nav class="nav" aria-label="Primary">
-    {navLinks.map((n) => (
-      <a
-        href={n.href}
-        data-text={n.label}
-        aria-current={path === n.href ? 'page' : undefined}
-      ><span>{n.label}</span></a>
+    {navLinks.map((n, i) => (
+      <>
+        <a
+          href={n.href}
+          data-text={n.label}
+          aria-current={path === n.href ? 'page' : undefined}
+        ><span>{n.label}</span></a>
+        {i === 2 && <span class="nav-break" aria-hidden="true"></span>}
+      </>
     ))}
   </nav>
 </header>
