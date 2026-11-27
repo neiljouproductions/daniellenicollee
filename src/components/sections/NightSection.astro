@@ -1,0 +1,29 @@
+---
+import Photo from '../Photo.astro';
+import Heading from '../Heading.astro';
+---
+<section class="editorial" id="night" data-theme="dark" aria-labelledby="night-title">
+  <div id="night-title" style="position:relative;z-index:3">
+    <Heading lines={[{ t: 'BOOKED' }]} max={14} />
+  </div>
+  <div class="night__grid">
+    <div class="frame" style="aspect-ratio:4/5">
+      <Photo slug="dns-08" alt="Danielle Nicole in black lace against red velvet" parallax={0.08} position="50% 12%" sizes="(max-width: 690px) 90vw, 66vw" />
+    </div>
+    <div class="frame frame--reel" style="aspect-ratio:448/712">
+      <video muted loop playsinline preload="metadata" poster="/video/nightlife-poster.jpg" data-lazy-video aria-label="Nightlife reel with Danielle Nicole">
+        <source src="/video/nightlife.mp4" type="video/mp4" />
+      </video>
+    </div>
+  </div>
+  <div class="night__tail">
+    <Heading lines={[{ t: 'NATIONWIDE', right: true }]} max={13.5} />
+    <div class="night__meta">
+      <span class="mark" data-reveal>Touring &amp; Appearances</span>
+      <p class="h3 night__one-line" data-reveal>Available for live DJ sets, brand campaigns, and appearances.</p>
+    </div>
+  </div>
+  <div class="night__cities" data-reveal>
+    <Heading as="p" lines={[{ t: 'HOUSTON, DALLAS, L.A., NEW YORK, MIAMI.' }]} max={8} label="Houston, Dallas, L.A., New York, Miami." />
+  </div>
+</section>

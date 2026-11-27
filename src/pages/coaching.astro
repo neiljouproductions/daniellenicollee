@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Heading from '../components/Heading.astro';
+import Photo from '../components/Photo.astro';
+import Divider from '../components/Divider.astro';
+import Arrow from '../components/Arrow.astro';
+import WorldPager from '../components/WorldPager.astro';
+import { site, mailto } from '../data/site';
+
+const curriculum = [
+  {
+    num: '01',
+    title: 'Posture, Lines & Body Awareness',
+    body: 'Learn how micro-adjustments in shoulders, chin, hands, and hip angles turn a standard stance into a magazine cover frame.',
+  },
+  {
+    num: '02',
+    title: 'Editorial vs. Commercial Movement',
+    body: 'Flow seamlessly through high-fashion angles, clean commercial smiles, beauty close-ups, and swimwear poses without stiffness.',
+  },
+  {
+    num: '03',
+    title: 'On-Set Camera Confidence',
+    body: 'Master reading key light, connecting directly with the lens, and hitting varied frames on every shutter count.',
+  },
+  {
+    num: '04',
+    title: 'Runway Walk & Stage Command',
+    body: 'Build steady pacing, posture alignment, and confident eye contact for fashion shows, castings, and live presentations.',
+  },
+];
+---
+<BaseLayout
+  title="Posing Coaching — Danielle Nicole | Model Training & Camera Confidence"
+  description="Learn runway walk, editorial posing, angles, and camera confidence from Danielle Nicole through Neil Jou Agency workshops and 1-on-1 private coaching."
+>
+  <PageHero
+    slug="coaching-solo"
+    alt="Danielle Nicole leading a studio fitness and modeling posing session"
+    eyebrow="Neil Jou Agency Masterclasses"
+    title="POSING COACH"
+    subtitle="Editorial Angles · Runway Walk · Camera Confidence"
+    position="50% 15%"
+    max={15}
+  />
+
+  <section class="editorial" data-theme="light" aria-labelledby="coach-head">
+    <span class="mark mark--copper" data-reveal>Training & Mentorship</span>
+    <div id="coach-head" style="margin-top:clamp(14px,2vw,28px)">
+      <Heading lines={[{ t: 'OWN EVERY' }, { t: 'SHUTTER CLICK', em: true, right: true, color: 'var(--copper)' }]} max={13.5} />
+    </div>
+
+    <div class="split" style="margin-top:clamp(24px,3vw,44px)">
+      <div class="frame frame--tall" style="aspect-ratio:4/5">
+        <Photo slug="galveston-06" alt="Danielle Nicole demonstrating resort editorial posing" parallax={0.07} position="50% 12%" sizes="(max-width: 690px) 90vw, 42vw" />
+      </div>
+      <div class="stack">
+        <p class="h2" data-reveal>
+          Practical, hands-on posing direction built from real campaign sets.
+        </p>
+        <p class="h3" style="font-weight:500;text-transform:none;letter-spacing:0;line-height:1.65;max-width:46ch" data-reveal>
+          Great models don’t wait for direction — they create strong silhouettes in seconds. Through small-group workshops at Neil Jou Agency and focused 1-on-1 coaching sessions, Danielle Nicole teaches new and working talent how to move with intention in front of the lens.
+        </p>
+        <div class="btn-row" data-reveal>
+          <a class="pill" href={site.links.posingClasses} target="_blank" rel="noopener noreferrer">Join Posing Class <Arrow /></a>
+          <a class="pill" href={mailto + '?subject=Private%20Posing%20Coaching'} data-open-inquiry="Modeling & Posing">Request 1-on-1 Coaching <Arrow /></a>
+        </div>
+        <dl class="spec-grid" style="margin-top:12px" data-reveal>
+          <div class="spec-item"><dt>Formats</dt><dd>Group Class & 1-on-1</dd></div>
+          <div class="spec-item"><dt>Experience Level</dt><dd>New Faces to Pro</dd></div>
+          <div class="spec-item"><dt>Hosted With</dt><dd>Neil Jou Agency</dd></div>
+          <div class="spec-item"><dt>Location</dt><dd>Houston & Touring Cities</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <Divider />
+
+  <section class="editorial" data-theme="dark" aria-labelledby="curriculum-head">
+    <span class="mark" data-reveal>Workshop Curriculum</span>
+    <div id="curriculum-head" style="margin-top:clamp(14px,2vw,28px)">
+      <Heading lines={[{ t: 'WHAT YOU' }, { t: 'WILL MASTER', right: true }]} max={14} />
+    </div>
+
+    <div class="frame" style="aspect-ratio:3/2;margin-top:clamp(20px,3vw,40px)">
+      <Photo slug="coaching-group" alt="Danielle Nicole coaching a group of models in studio" parallax={0.05} position="50% 20%" sizes="100vw" />
+    </div>
+
+    <div class="pillar-grid" style="margin-top:clamp(32px,4.5vw,64px)" data-reveal>
+      {curriculum.map((c) => (
+        <div class="pillar">
+          <span class="pillar__num">{c.num}</span>
+          <h3 class="h3">{c.title}</h3>
+          <p class="pillar__body">{c.body}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="btn-row" style="margin-top:clamp(28px,4vw,48px)" data-reveal>
+      <a class="pill" href={site.links.posingClasses} target="_blank" rel="noopener noreferrer">Enroll in Next Posing Session <Arrow /></a>
+    </div>
+  </section>
+
+  <WorldPager current="/coaching/" />
+</BaseLayout>

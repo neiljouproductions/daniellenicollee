@@ -1,0 +1,14 @@
+---
+import SocialCard from '../SocialCard.astro';
+import { site, mailto } from '../../data/site';
+interface Props { second?: { kicker: string; title: string; label: string }; first?: { kicker?: string; title: string }; bottom?: boolean }
+const {
+  first = { kicker: 'Live DJ sets, shoots & daily updates', title: 'Follow Instagram' },
+  second = { label: 'Bookings & Press', kicker: 'DJ sets, modeling & brand campaigns', title: 'Book Danielle' },
+  bottom = false,
+} = Astro.props;
+---
+<section class:list={['cta-grid', bottom && 'cta-grid--bottom']} data-theme="dark" aria-label="Connect">
+  <SocialCard label="Instagram" kicker={first.kicker} title={first.title} href={site.links.instagram} bg="noir-03" external />
+  <SocialCard label={second.label} kicker={second.kicker} title={second.title} href={mailto} bg="leather-05" inquiry="General" />
+</section>

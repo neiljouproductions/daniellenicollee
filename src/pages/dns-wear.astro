@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Heading from '../components/Heading.astro';
+import Photo from '../components/Photo.astro';
+import Divider from '../components/Divider.astro';
+import Arrow from '../components/Arrow.astro';
+import WorldPager from '../components/WorldPager.astro';
+import { site, mailto } from '../data/site';
+
+const brandPillars = [
+  {
+    num: '01',
+    title: 'Embrace Your Eternal Body',
+    body: 'Luxury women’s intimates crafted to celebrate confidence, form, and fearless self-expression without compromise.',
+  },
+  {
+    num: '02',
+    title: 'Intimates & Outerwear',
+    body: 'From intricate black lace sets and rhinestone mesh to statement beaded shawl armours, clubwear, ravewear, and runway silhouettes.',
+  },
+  {
+    num: '03',
+    title: 'Creative Direction by Danielle',
+    body: 'As CEO & Founder, Danielle leads design curation, campaign art direction, model casting, and luxury packaging experience.',
+  },
+  {
+    num: '04',
+    title: 'Showrooms & Brand Collaborations',
+    body: 'Private styling appointments, editorial pulls for stylists, and fashion week showcases hosted through DNS Wear.',
+  },
+];
+---
+<BaseLayout
+  title="CEO of DNS Wear — Danielle Nicole | Luxury Lingerie & Fashion"
+  description="Danielle Nicole is CEO and Founder of DNS Wear (dnswear.com) — luxury women's lingerie, statement outerwear, and fashion engineered for bold confidence."
+>
+  <PageHero
+    slug="dns-wide"
+    alt="Danielle Nicole wearing black lace DNS Wear lingerie on crimson velvet"
+    eyebrow="Luxury Women's Label"
+    title="DNS WEAR"
+    subtitle="CEO & Founder · Embrace Your Eternal Body"
+    position="50% 25%"
+    max={19}
+  />
+
+  <section class="editorial dns" data-theme="dark" aria-labelledby="dns-story-head">
+    <span class="mark" style="background:var(--crimson);color:#fff" data-reveal>Founder & Label</span>
+    <div id="dns-story-head" style="margin-top:clamp(14px,2vw,28px)">
+      <Heading lines={[{ t: 'SHEDDING LIGHT' }, { t: 'ON BOLD LUXURY', right: true }]} max={13} />
+    </div>
+
+    <div class="split" style="margin-top:clamp(24px,3vw,44px)">
+      <div class="frame frame--tall" style="aspect-ratio:2/3">
+        <Photo slug="dns-03" alt="Danielle Nicole wearing intricate black lace from DNS Wear" parallax={0.07} position="50% 10%" sizes="(max-width: 690px) 90vw, 42vw" />
+      </div>
+      <div class="stack">
+        <p class="h2 accent-crimson" data-reveal>
+          Designed for the modern goddess. Led from concept to campaign.
+        </p>
+        <p class="h3" style="font-weight:500;text-transform:none;letter-spacing:0;line-height:1.65;max-width:46ch" data-reveal>
+          As CEO of DNS Wear, Danielle Nicole built the label around one clear vision: elevating women’s lingerie, clubwear, and fashion outerwear into unapologetic luxury pieces that look extraordinary both in the dark and in the spotlight.
+        </p>
+        <div class="btn-row" data-reveal>
+          <a class="pill accent-crimson" href={site.links.dnswear} target="_blank" rel="noopener noreferrer">Visit DNSWEAR.COM <Arrow /></a>
+          <a class="pill" href={mailto + '?subject=DNS%20Wear%20Showroom%20%26%20Press'} data-open-inquiry="DNS Wear / Brand">Press & Showroom Inquiry <Arrow /></a>
+        </div>
+        <dl class="spec-grid" style="margin-top:12px" data-reveal>
+          <div class="spec-item"><dt>Role</dt><dd>CEO & Founder</dd></div>
+          <div class="spec-item"><dt>Official Site</dt><dd>dnswear.com</dd></div>
+          <div class="spec-item"><dt>Focus</dt><dd>Intimates & Outerwear</dd></div>
+          <div class="spec-item"><dt>Appointments</dt><dd>Private Showroom</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="pillar-grid" style="margin-top:clamp(42px,5.5vw,80px)" data-reveal>
+      {brandPillars.map((b) => (
+        <div class="pillar">
+          <span class="pillar__num">{b.num}</span>
+          <h3 class="h3">{b.title}</h3>
+          <p class="pillar__body">{b.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <Divider />
+
+  <section class="editorial dns" data-theme="dark" aria-labelledby="dns-film-head">
+    <span class="mark" style="background:var(--crimson);color:#fff" data-reveal>Brand Film &amp; Outerwear</span>
+    <div id="dns-film-head" style="margin-top:clamp(14px,2vw,28px)">
+      <Heading lines={[{ t: 'BUILT FOR' }, { t: 'THE SPOTLIGHT', right: true }]} max={13.5} />
+    </div>
+
+    <div class="frame" style="aspect-ratio:16/9;margin-top:clamp(20px,3vw,40px)">
+      <video muted loop playsinline preload="metadata" poster="/video/dns-campaign-poster.jpg" data-lazy-video aria-label="DNS Wear official brand campaign film">
+        <source src="/video/dns-campaign.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <div class="look-grid look-grid--2" style="margin-top:clamp(24px,3vw,40px)">
+      <div class="frame frame--reel">
+        <video muted loop playsinline preload="metadata" poster="/video/dns-shawl-silver-poster.jpg" data-lazy-video aria-label="Danielle Nicole modeling the crystal fringe DNS Wear shawl armour">
+          <source src="/video/dns-shawl-silver.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="frame frame--reel">
+        <video muted loop playsinline preload="metadata" poster="/video/dns-shawl-gold-poster.jpg" data-lazy-video aria-label="Danielle Nicole modeling the gold beaded DNS Wear shawl armour">
+          <source src="/video/dns-shawl-gold.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <Divider />
+
+  <section class="editorial dns" data-theme="dark" aria-labelledby="dns-lookbook-head">
+    <span class="mark" style="background:var(--crimson);color:#fff" data-reveal>Glow in the Dark &amp; Intimates</span>
+    <div id="dns-lookbook-head" style="margin-top:clamp(14px,2vw,28px)">
+      <Heading lines={[{ t: 'CAMPAIGN' }, { t: 'EDITORIALS', right: true }]} max={14} />
+    </div>
+
+    <div class="look-grid look-grid--2" style="margin-top:clamp(24px,3vw,44px)">
+      <div class="frame" style="aspect-ratio:3/4">
+        <Photo slug="dns-glow-1" alt="Danielle Nicole in holographic DNS Wear bodysuit under studio light" parallax={0.05} position="50% 10%" sizes="(max-width: 690px) 90vw, 48vw" />
+      </div>
+      <div class="frame" style="aspect-ratio:3/4">
+        <Photo slug="dns-glow-2" alt="Danielle Nicole in DNS Wear Glow in the Dark holographic bodysuit illuminated in low light" parallax={0.05} position="50% 10%" sizes="(max-width: 690px) 90vw, 48vw" />
+      </div>
+    </div>
+
+    <div class="look-grid" style="margin-top:var(--gutter)">
+      <div class="frame" style="aspect-ratio:2/3">
+        <Photo slug="dns-05" alt="Danielle Nicole in crimson strap lingerie at gold mirror" parallax={0.05} position="50% 10%" sizes="(max-width: 690px) 46vw, 32vw" />
+      </div>
+      <div class="frame" style="aspect-ratio:2/3">
+        <Photo slug="dns-mesh" alt="DNS Wear rhinestone crystal mesh bodysuit close-up detail" parallax={0.05} position="50% 20%" sizes="(max-width: 690px) 46vw, 32vw" />
+      </div>
+      <div class="frame" style="aspect-ratio:2/3">
+        <Photo slug="dns-09" alt="Danielle Nicole posing on deep velvet in black lace" parallax={0.05} position="50% 10%" sizes="(max-width: 690px) 46vw, 32vw" />
+      </div>
+    </div>
+
+    <div class="btn-row" style="margin-top:clamp(28px,4vw,48px)" data-reveal>
+      <a class="pill accent-crimson" href={site.links.dnswear} target="_blank" rel="noopener noreferrer">Explore Full Collection at DNSWEAR.COM <Arrow /></a>
+    </div>
+  </section>
+
+  <WorldPager current="/dns-wear/" />
+</BaseLayout>

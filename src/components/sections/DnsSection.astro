@@ -1,0 +1,26 @@
+---
+import Photo from '../Photo.astro';
+import Heading from '../Heading.astro';
+import Arrow from '../Arrow.astro';
+import { site } from '../../data/site';
+---
+<section class="editorial dns" id="dns-wear" data-theme="dark" aria-labelledby="dns-title">
+  <div id="dns-title" style="position:relative;z-index:3">
+    <Heading lines={[{ t: 'CEO OF DNS WEAR' }]} max={11} />
+  </div>
+  <div class="frame dns__hero">
+    <Photo slug="dns-wide" alt="Danielle Nicole wearing black lace DNS Wear lingerie on crimson velvet" parallax={0.06} position="50% 25%" sizes="100vw" />
+  </div>
+  <div class="dns__over">
+    <Heading lines={[{ t: 'EMBRACE YOUR ETERNAL BODY' }]} max={10.5} />
+  </div>
+  <div class="dns__bar">
+    <p class="h3 caption dns__caption" data-reveal>
+      Danielle Nicole’s luxury women’s lingerie and fashion brand.
+    </p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0">
+      <a class="pill" href="/dns-wear/">DNS Wear Story <Arrow /></a>
+      <a class="pill accent-crimson" href={site.links.dnswear} target="_blank" rel="noopener noreferrer">Visit DNSWEAR.COM <Arrow /></a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,40 @@
+---
+import Photo from './Photo.astro';
+import Heading from './Heading.astro';
+import { site, mailto } from '../data/site';
+---
+<footer class="site-footer" id="links" role="contentinfo" data-theme="dark">
+  <div class="footer__inner" data-footer-parallax>
+    <div class="footer__banner">
+      <div class="bg">
+        <Photo slug="footer-bw" alt="Danielle Nicole in a black pinstripe blazer, monochrome editorial profile" sizes="100vw" position="50% 15%" />
+      </div>
+      <div class="footer__word">
+        <Heading as="p" lines={[{ t: 'DANIELLE NICOLE' }]} max={20} class="footer__display" />
+      </div>
+    </div>
+
+    <div class="footer__links">
+      <div class="footer__brand">
+        <a href="/" aria-label="Danielle Nicole — back to top">
+          <img src="/brand/logo-wordmark-white.png" alt="Danielle Nicole horizontal logo" width="1008" height="243" loading="lazy" decoding="async" />
+        </a>
+      </div>
+      <div>
+        <div class="item"><h4>Starring</h4><span class="val">Danielle Nicole</span></div>
+        <div class="item">
+          <h4>Contact &amp; collaborations</h4>
+          <a class="val" href={mailto} data-open-inquiry="General">Email / Inquire ↗</a>
+        </div>
+        <div class="item"><h4>CEO &amp; founder of</h4><a class="val" href={site.links.dnswear} target="_blank" rel="noopener noreferrer">DNS Wear ↗</a></div>
+        <div class="item"><h4>Follow</h4><a class="val" href={site.links.instagram} target="_blank" rel="noopener noreferrer">Instagram ↗</a></div>
+      </div>
+    </div>
+
+    <div class="footer__bar">
+      <a href="/privacy-policy/">Privacy policy</a>
+      <span>© {new Date().getFullYear()} Danielle Nicole</span>
+      <span>Developed by <a href={site.links.studio} target="_blank" rel="noopener noreferrer">Neil Jou Productions</a></span>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+<BaseLayout title="Privacy Policy — Danielle Nicole" description="How daniellenicollee.com handles your information." noindex={false} theme="dark">
+  <section class="legal" data-theme="dark">
+    <aside class="legal__side">
+      <h1 class="display" style="font-size:clamp(34px,5vw,72px)">Privacy<br />policy</h1>
+      <p class="h4" style="margin-top:20px;color:var(--muted)">Last updated: November 27, 2026</p>
+    </aside>
+    <article class="legal__body">
+      <p>This website is a portfolio for {site.fullName}. It is intentionally simple: there are no accounts, no checkout, and no advertising trackers.</p>
+
+      <h3>1. Information we collect</h3>
+      <p>This site does not collect personal information on its own and does not use cookies for tracking or analytics. If you contact Danielle by email, we receive the information you choose to send (such as your name, email address and message) and use it only to reply.</p>
+
+      <h3>2. Hosting and technical data</h3>
+      <p>Like any website, our hosting provider may process standard technical data (such as IP address and browser type) in server logs for security and reliability. We do not use this data to identify visitors.</p>
+
+      <h3>3. Third-party links</h3>
+      <p>This site links to external services including Instagram, YouTube, DNS Wear (dnswear.com) and Neil Jou Agency. Those services have their own privacy practices, and we encourage you to review them.</p>
+
+      <h3>4. Media and embeds</h3>
+      <p>Photos and videos on this site are hosted directly on this website and are protected by copyright. Please do not reproduce them without written permission.</p>
+
+      <h3>5. Your choices</h3>
+      <p>You may ask us to delete any correspondence we hold from you at any time by emailing <a href={`mailto:${site.email}`} style="text-decoration:underline">{site.email}</a>.</p>
+
+      <h3>6. Changes</h3>
+      <p>We may update this policy from time to time. The date above shows when it was last revised.</p>
+    </article>
+  </section>
+</BaseLayout>

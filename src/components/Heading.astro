@@ -1,0 +1,30 @@
+---
+// Display heading made of independently revealed lines.
+// `em` lines use the brand editorial serif (Cormorant Garamond Italic).
+interface Line {
+  t: string;
+  em?: boolean;
+  right?: boolean;
+  color?: string;
+}
+interface Props {
+  lines: Line[];
+  as?: 'h1' | 'h2' | 'h3' | 'p';
+  class?: string;
+  max?: number; // max size in vw used by the fit script
+  label?: string;
+}
+const { lines, as: Tag = 'h2', class: cls = '', max = 14, label } = Astro.props;
+const accessible = label ?? lines.map((l) => l.t).join(' ');
+---
+<Tag class={`display ${cls}`} data-fit data-fit-max={max} aria-label={accessible}>
+  {
+    lines.map((l) => (
+      <span class={`ln ${l.right ? 'ln--right' : ''}`} aria-hidden="true">
+        <span class:list={['ln__in', l.em && 'ln__in--em']} style={l.color ? `color:${l.color}` : undefined}>
+          {l.t}
+        </span>
+      </span>
+    ))
+  }
+</Tag>

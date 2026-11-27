@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Heading from '../components/Heading.astro';
+import Photo from '../components/Photo.astro';
+import Divider from '../components/Divider.astro';
+import Arrow from '../components/Arrow.astro';
+import WorldPager from '../components/WorldPager.astro';
+import { site, mailto } from '../data/site';
+
+const formats = [
+  {
+    num: '01',
+    title: 'Afro House Club Sets',
+    body: 'Peak-hour melodic Afro House, rhythmic percussion, and hypnotic transitions built for flagship nightclubs and late-night rooms.',
+  },
+  {
+    num: '02',
+    title: 'Private Events & Yachts',
+    body: 'Custom open-format-to-house curation tailored for luxury birthdays, rooftop lounges, and private celebrations nationwide.',
+  },
+  {
+    num: '03',
+    title: 'Fashion & Brand Activations',
+    body: 'Live DJ sets paired with editorial visual presence for runway afterparties, store openings, and luxury brand launches.',
+  },
+  {
+    num: '04',
+    title: 'Touring & Residencies',
+    body: 'Available for weekend dates, multi-city tours, and festival bookings across Houston, Dallas, L.A., New York, and Miami.',
+  },
+];
+---
+<BaseLayout
+  title="DJ Artist — Danielle Nicole | Afro House DJ & Live Sets"
+  description="Danielle Nicole is a Houston-based Afro House DJ performing live club sets, luxury events, and brand activations across Houston, Dallas, L.A., New York, and Miami."
+>
+  <PageHero
+    slug="dj-01"
+    alt="Danielle Nicole in black leather jacket and leather pants, DJ artist press portrait"
+    eyebrow="Afro House DJ & Live Sets"
+    title="AFRO HOUSE DJ"
+    subtitle="Houston · Dallas · L.A. · New York · Miami"
+    position="50% 12%"
+    max={15}
+  />
+
+  <section class="editorial" data-theme="light" aria-labelledby="dj-bio-head">
+    <span class="mark mark--copper" data-reveal>The Sound</span>
+    <div id="dj-bio-head" style="margin-top:clamp(14px,2vw,28px)">
+      <Heading lines={[{ t: 'BUILT TO MOVE' }, { t: 'THE WHOLE ROOM', em: true, right: true, color: 'var(--copper)' }]} max={13} />
+    </div>
+
+    <div class="split" style="margin-top:clamp(24px,3vw,44px)">
+      <div class="frame frame--reel frame--short">
+        <video muted loop playsinline preload="metadata" poster="/video/dj-set-poster.jpg" data-lazy-video aria-label="Danielle Nicole performing a live Afro House DJ set">
+          <source src="/video/dj-set.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="stack">
+        <p class="h2" data-reveal>
+          Deep Afro House groove, percussion, and unmistakable stage energy.
+        </p>
+        <p class="h3" style="font-weight:500;text-transform:none;letter-spacing:0;line-height:1.65;max-width:46ch" data-reveal>
+          Based in Houston and booked nationwide, Danielle Nicole brings a commanding booth presence to high-end lounges, clubs, fashion events, and private showcases. Every set builds rhythmically from warm melodic openings into driving peak-hour energy.
+        </p>
+        <div class="btn-row" data-reveal>
+          <a class="pill" href={site.links.djMix} target="_blank" rel="noopener noreferrer">Listen to Afro House Mix <Arrow /></a>
+          <a class="pill" href={mailto + '?subject=DJ%20Booking'} data-open-inquiry="DJ Artist">Book Danielle for your event <Arrow /></a>
+        </div>
+        <dl class="spec-grid" style="margin-top:12px" data-reveal>
+          <div class="spec-item"><dt>Genre Focus</dt><dd>Afro House / Melodic</dd></div>
+          <div class="spec-item"><dt>Home Base</dt><dd>Houston, TX</dd></div>
+          <div class="spec-item"><dt>Set Format</dt><dd>Club / Lounge / Event</dd></div>
+          <div class="spec-item"><dt>Touring</dt><dd>Nationwide & Travel</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <Divider />
+
+  <section class="editorial" data-theme="dark" aria-labelledby="dj-formats-head">
+    <span class="mark" data-reveal>Live Experience</span>
+    <div id="dj-formats-head" style="margin-top:clamp(14px,2vw,28px)">
+      <Heading lines={[{ t: 'AFTER DARK' }, { t: 'ON THE DECKS', right: true }]} max={13.5} />
+    </div>
+
+    <div class="frame" style="aspect-ratio:16/9;margin-top:clamp(20px,3vw,40px)">
+      <Photo slug="dj-banner" alt="Danielle Nicole Afro House DJ mix artwork in red lighting" parallax={0.05} position="50% 30%" sizes="100vw" />
+    </div>
+
+    <div class="pillar-grid" style="margin-top:clamp(32px,4.5vw,64px)" data-reveal>
+      {formats.map((f) => (
+        <div class="pillar">
+          <span class="pillar__num">{f.num}</span>
+          <h3 class="h3">{f.title}</h3>
+          <p class="pillar__body">{f.body}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="split--flip split" style="margin-top:clamp(40px,5.5vw,76px)">
+      <div class="frame" style="aspect-ratio:4/5">
+        <Photo slug="dj-02" alt="Danielle Nicole monochrome leather jacket portrait" parallax={0.07} position="50% 10%" sizes="(max-width: 690px) 90vw, 56vw" />
+      </div>
+      <div class="stack">
+        <div class="frame frame--reel" style="aspect-ratio:448/712">
+          <video muted loop playsinline preload="metadata" poster="/video/nightlife-poster.jpg" data-lazy-video aria-label="Nightlife live performance reel">
+            <source src="/video/nightlife.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="btn-row" data-reveal>
+          <a class="pill" href={mailto + '?subject=DJ%20Booking%20Inquiry'} data-open-inquiry="DJ Artist">Request Booking & Availability <Arrow /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <WorldPager current="/dj-artist/" />
+</BaseLayout>

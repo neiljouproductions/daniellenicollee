@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Arrow from '../components/Arrow.astro';
+---
+<BaseLayout title="Page not found — Danielle Nicole" noindex footer={false} theme="dark">
+  <section class="notfound" data-theme="dark">
+    <div class="notfound__bg" aria-hidden="true">
+      <img src="/media/noir-02.webp" alt="" width="1334" height="2000" style="object-position:50% 15%" />
+    </div>
+    <a href="/" class="card">
+      <Arrow class="card__arrow" />
+      <span class="h4">404</span>
+      <span class="h2">Wrong room.<br />Back to the main stage.</span>
+    </a>
+  </section>
+</BaseLayout>

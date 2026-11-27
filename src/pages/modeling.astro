@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Heading from '../components/Heading.astro';
+import Photo from '../components/Photo.astro';
+import Divider from '../components/Divider.astro';
+import Arrow from '../components/Arrow.astro';
+import WorldPager from '../components/WorldPager.astro';
+import { site, mailto } from '../data/site';
+
+const specialties = [
+  {
+    num: '01',
+    title: 'Editorial & High Fashion',
+    body: 'Dramatic studio lighting, tailored monochrome menswear concepts, and magazine-ready editorial stories.',
+  },
+  {
+    num: '02',
+    title: 'Swimwear & Resort Campaigns',
+    body: 'Sun-drenched location shoots in coastal luxury environments with strong athletic and poised lines.',
+  },
+  {
+    num: '03',
+    title: 'Runway & Live Presentations',
+    body: 'Seasoned runway pace, sharp turns, and effortless command under designer show lighting.',
+  },
+  {
+    num: '04',
+    title: 'Beauty, Lingerie & Commercial',
+    body: 'Close-up beauty framing, campaign lookbooks, and luxury apparel releases including DNS Wear.',
+  },
+];
+
+const gallery = [
+  { slug: 'noir-03', alt: 'Monochrome white shirt and tie studio portrait', pos: '50% 12%' },
+  { slug: 'galveston-01', alt: 'Coastal resort mesh bodysuit and wide-brim hat look', pos: '50% 8%' },
+  { slug: 'leather-02', alt: 'Black and white studded leather jacket portrait in motion', pos: '50% 10%' },
+  { slug: 'window-02', alt: 'Natural daylight editorial portrait beside tall windows', pos: '50% 12%' },
+  { slug: 'galveston-04', alt: 'Cream off-shoulder evening gown against red stairs', pos: '50% 12%' },
+  { slug: 'galveston-07', alt: 'Sunlit editorial portrait in wide-brim hat and white sunglasses', pos: '50% 10%' },
+];
+---
+<BaseLayout
+  title="Modeling Portfolio — Danielle Nicole | Editorial, Runway & Swimwear"
+  description="Published editorial, runway, swimwear, and commercial model represented by Neil Jou Agency across Houston, Dallas, Los Angeles, New York, and Miami."
+>
+  <PageHero
+    slug="noir-04"
+    alt="Black and white portrait of Danielle Nicole in a white shirt and tie"
+    eyebrow="Neil Jou Agency Roster"
+    title="MODELING"
+    subtitle="Editorial · Runway · Swimwear · Commercial"
+    position="50% 20%"
+    max={19}
+  />
+
+  <section class="editorial" data-theme="light" aria-labelledby="model-intro-head">
+    <span class="mark mark--ink" data-reveal>Modeling Talent</span>
+    <div id="model-intro-head" style="margin-top:clamp(14px,2vw,28px)">
+      <Heading lines={[{ t: 'BUILT FOR' }, { t: 'THE CAMERA', em: true, right: true, color: 'var(--copper)' }]} max={14} />
+    </div>
+
+    <div class="split" style="margin-top:clamp(24px,3vw,44px)">
+      <div class="frame frame--tall" style="aspect-ratio:3/4">
+        <Photo slug="noir-01" alt="Profile monochrome tailored studio portrait" parallax={0.07} position="50% 12%" sizes="(max-width: 690px) 90vw, 42vw" />
+      </div>
+      <div class="stack">
+        <p class="h2" data-reveal>
+          Sharp lines in monochrome. Effortless warmth in natural light.
+        </p>
+        <p class="h3" style="font-weight:500;text-transform:none;letter-spacing:0;line-height:1.65;max-width:46ch" data-reveal>
+          Represented by Neil Jou Agency, Danielle Nicole brings years of on-set experience across high-fashion editorials, coastal swimwear lookbooks, luxury beauty campaigns, and live runway shows.
+        </p>
+        <div class="btn-row" data-reveal>
+          <a class="pill" href={site.links.bookModeling} target="_blank" rel="noopener noreferrer">Book via Neil Jou Agency <Arrow /></a>
+          <a class="pill" href={mailto + '?subject=Modeling%20Inquiry'} data-open-inquiry="Modeling & Posing">Direct Booking Inquiry <Arrow /></a>
+        </div>
+        <dl class="spec-grid" style="margin-top:12px" data-reveal>
+          <div class="spec-item"><dt>Representation</dt><dd>Neil Jou Agency</dd></div>
+          <div class="spec-item"><dt>Divisions</dt><dd>Editorial / Runway / Swim</dd></div>
+          <div class="spec-item"><dt>Active Markets</dt><dd>TX · CA · NY · FL</dd></div>
+          <div class="spec-item"><dt>Also Available</dt><dd>Campaign Direction</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="pillar-grid" style="margin-top:clamp(42px,5.5vw,80px)" data-reveal>
+      {specialties.map((s) => (
+        <div class="pillar">
+          <span class="pillar__num">{s.num}</span>
+          <h3 class="h3">{s.title}</h3>
+          <p class="pillar__body">{s.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <Divider />
+
+  <section class="editorial" data-theme="dark" aria-labelledby="lookbook-head">
+    <span class="mark" data-reveal>Selected Portfolio</span>
+    <div id="lookbook-head" style="margin-top:clamp(14px,2vw,28px)">
+      <Heading lines={[{ t: 'RECENT' }, { t: 'EDITORIAL WORK', right: true }]} max={13.5} />
+    </div>
+
+    <div class="look-grid" style="margin-top:clamp(24px,3vw,44px)">
+      {gallery.map((g) => (
+        <div class="frame" style="aspect-ratio:3/4">
+          <Photo slug={g.slug} alt={g.alt} parallax={0.06} position={g.pos} sizes="(max-width: 690px) 46vw, 32vw" />
+        </div>
+      ))}
+    </div>
+
+    <div class="btn-row" style="margin-top:clamp(28px,4vw,48px)" data-reveal>
+      <a class="pill" href={site.links.bookModeling} target="_blank" rel="noopener noreferrer">View Official Agency Profile <Arrow /></a>
+      <a class="pill" href="/coaching/">Need Posing Coaching? <Arrow /></a>
+    </div>
+  </section>
+
+  <WorldPager current="/modeling/" />
+</BaseLayout>

@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import CtaGrid from '../components/sections/CtaGrid.astro';
+import Waterfall from '../components/sections/Waterfall.astro';
+import DjSection from '../components/sections/DjSection.astro';
+import DnsSection from '../components/sections/DnsSection.astro';
+import ModelingSection from '../components/sections/ModelingSection.astro';
+import NightSection from '../components/sections/NightSection.astro';
+import ArchiveSection from '../components/sections/ArchiveSection.astro';
+import Divider from '../components/Divider.astro';
+---
+<BaseLayout>
+  <Hero />
+  <Divider />
+  <CtaGrid />
+  <Divider />
+  <Waterfall />
+  <Divider />
+  <DjSection />
+  <Divider />
+  <DnsSection />
+  <Divider />
+  <ModelingSection />
+  <Divider />
+  <NightSection />
+  <Divider size="lg" />
+  <ArchiveSection />
+  <Divider size="lg" />
+  <CtaGrid first={{ kicker: 'Daily sets, shoots & releases', title: 'Follow Instagram' }} bottom />
+</BaseLayout>

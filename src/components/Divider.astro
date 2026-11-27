@@ -1,0 +1,5 @@
+---
+interface Props { size?: 'md' | 'lg' }
+const { size = 'md' } = Astro.props;
+---
+<div class:list={['divider', size === 'lg' && 'divider--lg']} aria-hidden="true"></div>

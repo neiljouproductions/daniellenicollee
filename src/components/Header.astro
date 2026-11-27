@@ -1,0 +1,24 @@
+---
+const path = Astro.url.pathname;
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/dj-artist/', label: 'DJ Artist' },
+  { href: '/modeling/', label: 'Modeling' },
+  { href: '/coaching/', label: 'Coaching' },
+  { href: '/dns-wear/', label: 'DNS Wear' },
+];
+---
+<header class="site-header">
+  <a href="/" class="brand-box" aria-label="Danielle Nicole — home">
+    <img src="/brand/dn-monogram-black.png" alt="" width="641" height="699" />
+  </a>
+  <nav class="nav" aria-label="Primary">
+    {navLinks.map((n) => (
+      <a
+        href={n.href}
+        data-text={n.label}
+        aria-current={path === n.href ? 'page' : undefined}
+      ><span>{n.label}</span></a>
+    ))}
+  </nav>
+</header>

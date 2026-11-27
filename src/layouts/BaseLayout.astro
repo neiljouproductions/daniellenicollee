@@ -1,0 +1,96 @@
+---
+import '../styles/global.css';
+import '@fontsource/cormorant-garamond/600-italic.css';
+import '@fontsource/cormorant-garamond/700-italic.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import InquiryModal from '../components/InquiryModal';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+  footer?: boolean;
+  theme?: 'dark' | 'light';
+}
+const {
+  title = `${site.name} — DJ Artist · Model · CEO of DNS Wear`,
+  description = site.description,
+  image = '/og-image.jpg',
+  noindex = false,
+  footer = true,
+  theme = 'dark',
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).toString();
+const ogImage = new URL(image, site.url).toString();
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${site.url}/#person`,
+      name: site.fullName,
+      alternateName: site.name,
+      url: site.url,
+      image: ogImage,
+      jobTitle: ['DJ Artist', 'Model', 'CEO of DNS Wear'],
+      email: site.email,
+      sameAs: [site.links.instagram, site.links.dnswear],
+      worksFor: { '@type': 'Organization', name: 'DNS Wear', url: site.links.dnswear },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#website`,
+      url: site.url,
+      name: site.name,
+      description,
+      publisher: { '@id': `${site.url}/#person` },
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0e0e0e" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/brand/JosefinSans-Bold.ttf" as="font" type="font/ttf" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js');
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body data-theme={theme}>
+    <Header />
+    <main id="main" class="page-main">
+      <slot />
+    </main>
+    {footer && <Footer />}
+    <InquiryModal client:idle />
+    <script>
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>

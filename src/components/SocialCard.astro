@@ -1,0 +1,36 @@
+---
+import Arrow from './Arrow.astro';
+import { photo } from '../lib/media';
+interface Props {
+  label: string;
+  title: string;
+  kicker?: string;
+  href: string;
+  bg?: string;
+  external?: boolean;
+  wide?: boolean;
+  markClass?: string;
+  inquiry?: string;
+}
+const { label, title, kicker, href, bg, external = false, wide = false, markClass = '', inquiry } = Astro.props;
+const p = bg ? photo(bg) : null;
+---
+<div class="cta-cell" data-reveal>
+  <span class:list={['mark', markClass]} style="align-self:flex-start">{label}</span>
+  <a
+    href={href}
+    class:list={['card', wide && 'card--wide']}
+    target={external ? '_blank' : undefined}
+    rel={external ? 'noopener noreferrer' : undefined}
+    data-open-inquiry={inquiry}
+  >
+    {p && (
+      <span class="card__bg" aria-hidden="true">
+        <img src={p.src.replace('.webp', '-sm.webp')} alt="" width={p.width} height={p.height} loading="lazy" decoding="async" />
+      </span>
+    )}
+    <Arrow class="card__arrow" />
+    {kicker && <span class="h4" style="text-transform:uppercase">{kicker}</span>}
+    <span class="h2">{title}</span>
+  </a>
+</div>

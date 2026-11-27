@@ -1,0 +1,29 @@
+---
+import Photo from '../Photo.astro';
+import Heading from '../Heading.astro';
+import Arrow from '../Arrow.astro';
+import { site } from '../../data/site';
+---
+<section class="editorial" id="more" data-theme="light" aria-labelledby="more-title">
+  <div id="more-title">
+    <Heading lines={[{ t: 'ABOUT' }, { t: 'DANIELLE NICOLE', em: true, right: true, color: 'var(--copper)' }]} max={12} />
+  </div>
+  <div class="archive__grid">
+    <div class="frame archive__side">
+      <Photo slug="window-02" alt="Danielle Nicole in black lace by tall sunlit windows" parallax={0.07} position="50% 12%" sizes="(max-width: 960px) 90vw, 32vw" />
+    </div>
+    <div class="archive__copy">
+      <span class="mark mark--copper" data-reveal>DJ Artist · Model · Founder</span>
+      <p class="h3 copy" style="max-width:34ch" data-reveal>From headlining Afro House DJ sets to editorial modeling and leading DNS Wear, Danielle Nicole blends music, fashion, and creative direction under one brand.</p>
+      <div class="frame frame--tall" style="width:100%;aspect-ratio:5/6">
+        <Photo slug="galveston-04" alt="Danielle Nicole in a cream off-shoulder dress against red carpet" parallax={0.07} position="50% 12%" sizes="(max-width: 960px) 90vw, 32vw" />
+      </div>
+      <div class="btn-row" style="margin:0;justify-content:center" data-reveal>
+        <a class="pill" href={site.links.instagram} target="_blank" rel="noopener noreferrer">Follow on Instagram <Arrow /></a>
+      </div>
+    </div>
+    <div class="frame archive__side">
+      <Photo slug="dns-04" alt="Danielle Nicole creative directing inside the DNS Wear boutique with gold mirror and collection racks" parallax={0.07} position="50% 10%" sizes="(max-width: 960px) 90vw, 32vw" />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,38 @@
+---
+import Photo from './Photo.astro';
+import Heading from './Heading.astro';
+
+interface Props {
+  slug: string;
+  alt: string;
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  position?: string;
+  max?: number;
+  titleColor?: string;
+}
+
+const {
+  slug,
+  alt,
+  eyebrow,
+  title,
+  subtitle,
+  position = '50% 18%',
+  max = 18,
+  titleColor = '#ffffff',
+} = Astro.props;
+---
+<section class="hero hero--sub" data-theme="dark" aria-label={title}>
+  <div class="hero__media" data-hero-parallax>
+    <Photo slug={slug} alt={alt} eager sizes="100vw" position={position} />
+  </div>
+  <div class="hero__shade hero__shade--deep"></div>
+  <h1 class="sr-only">{title} — Danielle Nicole</h1>
+  <div class="hero__strip"><p class="h3" style="margin:0">{eyebrow}</p></div>
+  <div class="hero__word">
+    <Heading as="p" lines={[{ t: title, color: titleColor }]} max={max} label={title} />
+  </div>
+  <div class="hero__strip hero__strip--light"><p class="h3" style="margin:0">{subtitle}</p></div>
+</section>

@@ -1,0 +1,55 @@
+---
+import Photo from '../Photo.astro';
+import Heading from '../Heading.astro';
+
+const cols: { slug: string; alt: string; speed: number }[][] = [
+  [
+    { slug: 'dns-05', alt: 'Danielle Nicole in red lingerie at a gold-lit mirror', speed: 0 },
+    { slug: 'noir-05', alt: 'Black and white portrait with arm raised', speed: 0 },
+    { slug: 'galveston-05', alt: 'Danielle Nicole in a white mesh bodysuit by the pool', speed: 0 },
+  ],
+  [
+    { slug: 'leather-03', alt: 'Black and white portrait in a studded leather jacket', speed: 0 },
+    { slug: 'dj-01', alt: 'Danielle Nicole in a leather jacket, DJ artist portrait', speed: 0 },
+    { slug: 'window-01', alt: 'Danielle Nicole in black lace by a sunlit window', speed: 0 },
+  ],
+  [
+    { slug: 'galveston-03', alt: 'Danielle Nicole in a cream hooded dress against red carpet', speed: 0 },
+    { slug: 'dns-09', alt: 'Danielle Nicole in black lace against red velvet', speed: 0 },
+    { slug: 'noir-06', alt: 'Black and white portrait leaning back', speed: 0 },
+  ],
+  [
+    { slug: 'dns-02', alt: 'Danielle Nicole in a black lace halter set', speed: 0 },
+    { slug: 'galveston-02', alt: 'Close-up in a wide-brim hat and white sunglasses', speed: 0 },
+    { slug: 'leather-01', alt: 'Studio portrait in a black leather jacket', speed: 0 },
+  ],
+];
+const speeds = [-55, 65, 15, -75];
+---
+<section class="waterfall" data-theme="dark" aria-labelledby="her-worlds">
+  <div class="waterfall__head" style="margin-bottom:0;pointer-events:auto">
+    <span class="mark" id="her-worlds" data-reveal>Portfolio Lookbook</span>
+  </div>
+  <div style="height:clamp(12px,1.6vw,22px)"></div>
+  <div class="waterfall__title">
+    <Heading lines={[{ t: 'DJ · MODEL · CEO' }]} max={14} />
+  </div>
+  <div class="waterfall__stage">
+    <div class="waterfall__cols">
+      {
+        cols.map((col, i) => (
+          <div class="waterfall__col" data-speed={speeds[i]}>
+            {col.map((p) => (
+              <div class="shot">
+                <Photo slug={p.slug} alt={p.alt} sizes="(max-width: 690px) 33vw, 25vw" />
+              </div>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+  <div class="waterfall__tail">
+    <Heading lines={[{ t: 'HER PORTFOLIO', right: true }]} max={14} />
+  </div>
+</section>

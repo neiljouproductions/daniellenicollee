@@ -1,0 +1,48 @@
+---
+import Arrow from './Arrow.astro';
+import { photo } from '../lib/media';
+
+interface WorldItem {
+  href: string;
+  label: string;
+  title: string;
+  kicker: string;
+  bg: string;
+}
+
+interface Props {
+  current: '/dj-artist/' | '/modeling/' | '/coaching/' | '/dns-wear/';
+}
+
+const { current } = Astro.props;
+
+const worlds: WorldItem[] = [
+  { href: '/dj-artist/', label: 'DJ Artist', title: 'Afro House DJ', kicker: 'Live sets & club bookings', bg: 'dj-01' },
+  { href: '/modeling/', label: 'Modeling', title: 'Modeling Portfolio', kicker: 'Editorial, runway & swimwear', bg: 'noir-03' },
+  { href: '/coaching/', label: 'Coaching', title: 'Posing Coaching', kicker: 'Workshops & 1-on-1 training', bg: 'coaching-solo' },
+  { href: '/dns-wear/', label: 'DNS Wear', title: 'CEO of DNS Wear', kicker: 'Luxury lingerie & outerwear', bg: 'dns-wide' },
+];
+
+const others = worlds.filter((w) => w.href !== current);
+---
+<section class="world-pager" data-theme="dark" aria-label="Explore other worlds">
+  <div style="margin-bottom:clamp(16px,2vw,28px);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+    <span class="mark" data-reveal>Explore Danielle Nicole</span>
+    <a class="pill" href="/">Back to Home <Arrow /></a>
+  </div>
+  <div class="world-grid">
+    {others.map((w) => {
+      const p = photo(w.bg);
+      return (
+        <a href={w.href} class="card card--compact">
+          <span class="card__bg" aria-hidden="true">
+            <img src={p.src.replace('.webp', '-sm.webp')} alt="" width={p.width} height={p.height} loading="lazy" decoding="async" />
+          </span>
+          <Arrow class="card__arrow" />
+          <span class="h4" style="text-transform:uppercase">{w.kicker}</span>
+          <span class="h2">{w.title}</span>
+        </a>
+      );
+    })}
+  </div>
+</section>

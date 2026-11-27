@@ -1,0 +1,16 @@
+---
+import Photo from '../Photo.astro';
+import Heading from '../Heading.astro';
+---
+<section class="hero" data-theme="dark" aria-label="Danielle Nicole">
+  <div class="hero__media" data-hero-parallax>
+    <Photo slug="noir-04" alt="Black and white portrait of Danielle Nicole in a white shirt and tie" eager sizes="100vw" position="50% 20%" />
+  </div>
+  <div class="hero__shade"></div>
+  <h1 class="sr-only">Danielle Nicole — Afro House DJ, Model Talent &amp; Coach, CEO of DNS Wear</h1>
+  <div class="hero__strip"><p class="h3" style="margin:0">Afro House DJ · Model Talent &amp; Coach · CEO of DNS Wear</p></div>
+  <div class="hero__word">
+    <Heading as="p" lines={[{ t: 'DANIELLE NICOLE' }]} max={20} label="Danielle Nicole" />
+  </div>
+  <div class="hero__strip hero__strip--light"><p class="h3" style="margin:0">Houston · Dallas · L.A. · New York · Miami</p></div>
+</section>

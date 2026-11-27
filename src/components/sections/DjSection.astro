@@ -1,0 +1,35 @@
+---
+import Photo from '../Photo.astro';
+import Heading from '../Heading.astro';
+import Arrow from '../Arrow.astro';
+import { site, mailto } from '../../data/site';
+---
+<section class="editorial" id="dj" data-theme="light" aria-labelledby="dj-title">
+  <div id="dj-title" style="position:relative;z-index:3">
+    <Heading lines={[{ t: 'AFRO HOUSE DJ' }]} max={13.5} />
+  </div>
+  <div class="split" style="margin-top:-2.2vw">
+    <div class="frame frame--reel frame--short" style="position:relative;z-index:2">
+      <video muted loop playsinline preload="metadata" poster="/video/dj-set-poster.jpg" data-lazy-video aria-label="Danielle Nicole performing a live Afro House DJ set">
+        <source src="/video/dj-set.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="stack" style="padding-top:clamp(16px,2.4vw,34px)">
+      <Heading lines={[{ t: 'LIVE SETS &', color: 'var(--copper)' }, { t: 'CLUB NIGHTS', em: true, right: true, color: 'var(--copper)' }]} max={11} />
+      <div class="dj__subsplit">
+        <div class="dj__bio">
+          <p class="h3" data-reveal>Danielle Nicole is a Houston-based Afro House DJ performing at clubs, private events, and luxury nightlife venues nationwide.</p>
+          <p class="h3" data-reveal>Known for melodic Afro House grooves and high-energy sets built to keep every room moving.</p>
+          <div class="btn-row" style="margin-top:6px" data-reveal>
+            <a class="pill" href="/dj-artist/">Explore DJ world <Arrow /></a>
+            <a class="pill" href={site.links.djMix} target="_blank" rel="noopener noreferrer">Listen to DJ mix <Arrow /></a>
+            <a class="pill" href={mailto + '?subject=DJ%20booking'} data-open-inquiry="DJ Artist">Book a DJ set <Arrow /></a>
+          </div>
+        </div>
+        <div class="frame frame--tall">
+          <Photo slug="dj-01" alt="Danielle Nicole in a black leather jacket and leather pants, DJ artist press portrait" parallax={0.08} position="50% 10%" sizes="(max-width: 690px) 90vw, 28vw" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

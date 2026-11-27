@@ -1,0 +1,27 @@
+---
+import { photo } from '../lib/media';
+interface Props {
+  slug: string;
+  alt: string;
+  class?: string;
+  sizes?: string;
+  eager?: boolean;
+  parallax?: number;
+  position?: string;
+}
+const { slug, alt, class: cls = '', sizes = '(max-width: 690px) 90vw, 40vw', eager = false, parallax, position } = Astro.props;
+const p = photo(slug);
+---
+<img
+  src={p.src}
+  srcset={p.srcset}
+  sizes={sizes}
+  width={p.width}
+  height={p.height}
+  alt={alt}
+  class={cls}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding="async"
+  data-parallax={parallax}
+  style={position ? `object-position:${position}` : undefined}
+/>
