@@ -1,5 +1,5 @@
 ---
-// Display heading made of independently revealed lines.
+// Display heading made of independently revealed lines split into words for 3D twist-in reveal.
 // `em` lines use the brand editorial serif (Cormorant Garamond Italic).
 interface Line {
   t: string;
@@ -16,15 +16,27 @@ interface Props {
 }
 const { lines, as: Tag = 'h2', class: cls = '', max = 14, label } = Astro.props;
 const accessible = label ?? lines.map((l) => l.t).join(' ');
+let wordIndex = 0;
 ---
 <Tag class={`display ${cls}`} data-fit data-fit-max={max} aria-label={accessible}>
   {
-    lines.map((l) => (
-      <span class={`ln ${l.right ? 'ln--right' : ''}`} aria-hidden="true">
-        <span class:list={['ln__in', l.em && 'ln__in--em']} style={l.color ? `color:${l.color}` : undefined}>
-          {l.t}
+    lines.map((l) => {
+      const words = l.t.split(/\s+/).filter(Boolean);
+      return (
+        <span class={`ln ${l.right ? 'ln--right' : ''}`} aria-hidden="true">
+          <span class:list={['ln__in', l.em && 'ln__in--em']} style={l.color ? `color:${l.color}` : undefined}>
+            {words.map((w, wi) => {
+              const i = wordIndex++;
+              return (
+                <>
+                  <span class="wd"><span class="wd__in" style={`--wi:${i}`}>{w}</span></span>
+                  {wi < words.length - 1 ? ' ' : ''}
+                </>
+              );
+            })}
+          </span>
         </span>
-      </span>
-    ))
+      );
+    })
   }
 </Tag>

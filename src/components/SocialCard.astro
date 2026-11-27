@@ -7,15 +7,16 @@ interface Props {
   kicker?: string;
   href: string;
   bg?: string;
+  pos?: string;
   external?: boolean;
   wide?: boolean;
   markClass?: string;
   inquiry?: string;
 }
-const { label, title, kicker, href, bg, external = false, wide = false, markClass = '', inquiry } = Astro.props;
+const { label, title, kicker, href, bg, pos, external = false, wide = false, markClass = '', inquiry } = Astro.props;
 const p = bg ? photo(bg) : null;
 ---
-<div class="cta-cell" data-reveal>
+<div class="cta-cell">
   <span class:list={['mark', markClass]} style="align-self:flex-start">{label}</span>
   <a
     href={href}
@@ -23,10 +24,11 @@ const p = bg ? photo(bg) : null;
     target={external ? '_blank' : undefined}
     rel={external ? 'noopener noreferrer' : undefined}
     data-open-inquiry={inquiry}
+    data-reveal
   >
     {p && (
       <span class="card__bg" aria-hidden="true">
-        <img src={p.src.replace('.webp', '-sm.webp')} alt="" width={p.width} height={p.height} loading="lazy" decoding="async" />
+        <img src={p.src.replace('.webp', '-sm.webp')} alt="" width={p.width} height={p.height} style={pos ? `object-position:${pos}` : undefined} loading="lazy" decoding="async" />
       </span>
     )}
     <Arrow class="card__arrow" />

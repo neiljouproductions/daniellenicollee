@@ -9,6 +9,6 @@ const {
 } = Astro.props;
 ---
 <section class:list={['cta-grid', bottom && 'cta-grid--bottom']} data-theme="dark" aria-label="Connect">
-  <SocialCard label="Instagram" kicker={first.kicker} title={first.title} href={site.links.instagram} bg="noir-03" external />
-  <SocialCard label={second.label} kicker={second.kicker} title={second.title} href={mailto} bg="leather-05" inquiry="General" />
+  <SocialCard label="Instagram" kicker={first.kicker} title={first.title} href={site.links.instagram} bg="cta-bella" pos="50% 45%" external />
+  <SocialCard label={second.label} kicker={second.kicker} title={second.title} href={mailto} bg="cta-noir" pos="50% 45%" inquiry="General" />
 </section>

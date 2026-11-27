@@ -65,54 +65,44 @@ function themeMorph() {
   });
 }
 
-/* ---------- Split-line reveals, label bars, fades ---------- */
+/* ---------- Split-word 3D twist reveals, highlighter label sweeps, fades ---------- */
 function reveals() {
   const headings = $$<HTMLElement>('.display');
   if (reduce) {
-    headings.forEach((h) => h.classList.add('is-ready'));
+    headings.forEach((h) => h.classList.add('is-in'));
     $$('.mark, [data-reveal]').forEach((el) => el.classList.add('is-in'));
     return;
   }
 
   headings.forEach((h) => {
-    const lines = $$<HTMLElement>('.ln__in', h);
-    h.classList.add('is-ready');
-    if (!lines.length) return;
-
     const isHero = !!h.closest('.hero');
-    const inViewNow = h.getBoundingClientRect().top < window.innerHeight * 0.96;
+    const isFooter = !!h.closest('.site-footer');
+    if (isHero) h.style.setProperty('--base-delay', '120ms');
+
+    const triggerEl = isFooter ? (h.closest('.site-footer') as HTMLElement) : h;
+    const inViewNow = triggerEl.getBoundingClientRect().top < window.innerHeight * 0.96;
 
     if (isHero || inViewNow) {
-      gsap.fromTo(
-        lines,
-        { yPercent: 110, rotate: 3 },
-        { yPercent: 0, rotate: 0, duration: 1.05, ease: 'power4.out', stagger: 0.1, delay: isHero ? 0.12 : 0, clearProps: 'transform' },
-      );
+      requestAnimationFrame(() => requestAnimationFrame(() => h.classList.add('is-in')));
     } else {
-      gsap.set(lines, { yPercent: 110, rotate: 3 });
       ScrollTrigger.create({
-        trigger: h,
-        start: 'top 95%',
+        trigger: triggerEl,
+        start: isFooter ? 'top 95%' : 'top 92%',
         once: true,
-        onEnter: () => {
-          gsap.to(lines, {
-            yPercent: 0, rotate: 0, duration: 1.0, ease: 'power4.out', stagger: 0.1, clearProps: 'transform',
-          });
-        },
+        onEnter: () => h.classList.add('is-in'),
       });
     }
   });
 
-  // Reliable ScrollTrigger reveals for highlight bars (.mark) and subtle content fades ([data-reveal])
-  // Using ScrollTrigger (layout geometry) instead of IntersectionObserver avoids Chromium ignoring clip-path: inset(0 100% 0 0)
+  // ScrollTrigger reveals for left-to-right eyebrow highlighter sweeps (.mark) and content fades ([data-reveal])
   const revealEls = $$<HTMLElement>('.mark, [data-reveal]');
   revealEls.forEach((el) => {
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.98) {
-      el.classList.add('is-in');
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.96) {
+      requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-in')));
     } else {
       ScrollTrigger.create({
         trigger: el,
-        start: 'top 96%',
+        start: 'top 92%',
         once: true,
         onEnter: () => el.classList.add('is-in'),
       });
